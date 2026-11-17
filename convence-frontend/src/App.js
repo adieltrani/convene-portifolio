@@ -6,6 +6,8 @@ import Eventos from './pages/eventos';
 import Ingresos from './pages/ingresos'; 
 import Login from './pages/login'; 
 import Register from './pages/register';
+import Perfil from './pages/perfil';
+import NovoEvento from './pages/novoevento';
 
 
 function App() {
@@ -18,9 +20,11 @@ function App() {
          <Route path="/ingresos" element={<Ingresos />} />
          <Route path="/login" element={<Login />} />
          <Route path="/register" element={<Register/>}/>
+         <Route path="/perfil" element={<Perfil />} />
+         <Route path="/eventos/novo" element={<NovoEvento />} />
       </Routes>
       </div>
   );
 }
 
-export default App;
+export default App;

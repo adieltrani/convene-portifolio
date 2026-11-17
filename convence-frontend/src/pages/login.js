@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {useNavigate} from 'react-router-dom';
+import { apiFetch, salvarSessao } from '../auth';
 
 
 function Login() {
@@ -14,48 +15,43 @@ function Login() {
         setsenha(event.target.value);
     };
 
-    const handleLogin = async (event) => {
-    event.preventDefault();
-    };
-
     const navigate = useNavigate();
     const handleRedirect = () =>{
-        
+
         navigate('/register');
     };
 
-//     let response;
-//     let data;
+    const handleLogin = async (event) => {
+    event.preventDefault();
 
-//     try {
-//         if (email === '' || senha === '') {
-//             alert('Por favor, preencha todos os campos.');
-//             return;
-//         } 
-//         if(!email.includes('@') || !email.includes('.')){
-//             alert('Email Inválido!');
-//             return;           
-//         } else {
-//             response = await fetch('http://localhost:3000/register', {
-//                 method: 'POST',
-//                 headers: {
-//                     'Content-Type': 'application/json',
-//                 },
-//                 body: JSON.stringify({ email, senha }),
-//             });
+    try {
+        if (email === '' || senha === '') {
+            alert('Por favor, preencha todos os campos.');
+            return;
+        }
+        if(!email.includes('@') || !email.includes('.')){
+            alert('Email Inválido!');
+            return;
+        }
 
-//             data = await response.json();
+        const { ok, dados } = await apiFetch('/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, senha }),
+        });
 
-//             if (response.ok) {
-//                 console.log('Login realizado com sucesso!', data);
-//             } else {
-//                 console.error('Erro ao fazer login:', data);
-//             }
-//         }
-//     } catch (error) {
-//         console.error('Erro de conexão com o servidor:', error);
-//     }
-// };
+        alert(dados.mensagem)
+
+        if (ok) {
+            salvarSessao(dados.token, dados.email); // Guarda o token de quem esta logado
+            navigate('/perfil');
+        } else {
+            setsenha(''); // Limpa a senha para tentar de novo
+        }
+    } catch (error) {
+        console.error('Erro de conexão com o servidor:', error);
+        alert('Não foi possível conectar ao servidor.');
+    }
+    };
 
 
     return (

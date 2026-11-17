@@ -125,3 +125,53 @@ link{
   /* border-bottom: 2px solid yellow; */
   /* font-weight: bolder; */
 }
+
+/* Campo de texto grande (descricao do evento) com o mesmo estilo dos inputs */
+.centro textarea{
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #eb5b4e82;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+/* Botao de destaque (inscrever, cadastrar evento) */
+.botao-acao{
+  display: inline-block;
+  background-color: #eb5b4e;
+  color: white;
+  padding: 8px 16px;
+  margin: 10px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.botao-acao:hover{
+  background-color: #d64929;
+  color: white;
+}
+
+/* Pagina de perfil: cards empilhados */
+.perfil{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.lista-perfil{
+  width: 100%;
+  list-style: none;
+}
+
+.lista-perfil li{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eb5b4e33;
+}

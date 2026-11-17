@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_URL from '../config';
 
 function Register() {
     const [senha, setsenha] = useState('');
@@ -39,7 +40,7 @@ function Register() {
             alert('As senhas não conferem');
             return;
         }  else {
-            response = await fetch('http://localhost:3000/register', {
+            response = await fetch(`${API_URL}/register`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -60,6 +61,7 @@ function Register() {
         
     } catch (error) {
         console.log('Erro de conexão com o servidor:', error);
+        alert('Não foi possível conectar ao servidor.');
     }
     };
 
@@ -104,4 +106,4 @@ function Register() {
     );
 }
 
-export default Register;
+export default Register;

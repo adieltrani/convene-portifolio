@@ -42,7 +42,7 @@ const validarDados = (email, senha) => {
       return "Por favor, preencha todos os campos.";
    }
    if (!email.includes('@') || !email.includes('.')){
-      return "Email Invalido!";
+      return "E-mail inválido!";
    }
    return null;
 } //Funcao que valida o email e a senha recebidos do Front
@@ -65,7 +65,7 @@ const lerToken = (req) => {
 const autenticar = (req, res, next) => {
    const usuario = lerToken(req);
    if (!usuario){
-      return res.status(401).json({mensagem: "Voce precisa estar logado!"})
+      return res.status(401).json({mensagem: "Você precisa estar logado!"})
    }
    req.usuario = usuario; //Deixa o usuario logado disponivel na rota
    next();
@@ -103,7 +103,7 @@ app.post("/register", async (req, res) => {
    //Aqui verifica se esse email existe no DB
    if (usuarioexist){
       console.log('Ja existe uma conta com esse email!')
-      return res.status(409).json({mensagem: "Ja existe uma conta com esse email!"})
+      return res.status(409).json({mensagem: "Já existe uma conta com esse e-mail!"})
       //Aqui retorna pro usuario se existe
    }
    else{
@@ -132,7 +132,7 @@ app.post("/login", async (req, res) => {
    const usuario = await ingol.findOne({email: email});
    //Aqui busca o usuario pelo email no DB
    if (!usuario){
-      return res.status(401).json({mensagem: "Email ou senha incorretos!"})
+      return res.status(401).json({mensagem: "E-mail ou senha incorretos!"})
       //Mesma mensagem para email e senha, assim ninguem descobre quais emails existem
    }
 
@@ -152,7 +152,7 @@ app.post("/login", async (req, res) => {
    }
 
    if (!senhaCorreta){
-      return res.status(401).json({mensagem: "Email ou senha incorretos!"})
+      return res.status(401).json({mensagem: "E-mail ou senha incorretos!"})
    }
 
    const token = jwt.sign({id: String(usuario._id), email: usuario.email}, JWT_SECRET, {expiresIn: '7d'});
@@ -171,7 +171,7 @@ app.get("/perfil", autenticar, async (req, res) => {
  try {
    const usuario = await ingol.findById(req.usuario.id).lean();
    if (!usuario){
-      return res.status(404).json({mensagem: "Usuario nao encontrado!"})
+      return res.status(404).json({mensagem: "Usuário não encontrado!"})
    }
 
    const inscritos = await eventos.find({inscritos: req.usuario.id}).lean(); //Eventos em que o usuario se inscreveu
@@ -235,7 +235,7 @@ app.post("/eventos/:id/inscricao", autenticar, async (req, res) => {
 
  try {
    if (!mongoose.isValidObjectId(req.params.id)){
-      return res.status(404).json({mensagem: "Evento nao encontrado!"})
+      return res.status(404).json({mensagem: "Evento não encontrado!"})
    }
 
    const evento = await eventos.findByIdAndUpdate(
@@ -245,21 +245,21 @@ app.post("/eventos/:id/inscricao", autenticar, async (req, res) => {
    ).lean();
 
    if (!evento){
-      return res.status(404).json({mensagem: "Evento nao encontrado!"})
+      return res.status(404).json({mensagem: "Evento não encontrado!"})
    }
 
-   res.json({mensagem: "Inscricao realizada!", evento: formatarEvento(evento, req.usuario)})
+   res.json({mensagem: "Inscrição realizada!", evento: formatarEvento(evento, req.usuario)})
 
  } catch (error) {
     console.error("Erro ao se inscrever:", error);
-    res.status(500).json({ mensagem: "Erro ao fazer a inscricao!" });
+    res.status(500).json({ mensagem: "Erro ao fazer a inscrição!" });
  }});
 
 app.delete("/eventos/:id/inscricao", autenticar, async (req, res) => {
 
  try {
    if (!mongoose.isValidObjectId(req.params.id)){
-      return res.status(404).json({mensagem: "Evento nao encontrado!"})
+      return res.status(404).json({mensagem: "Evento não encontrado!"})
    }
 
    const evento = await eventos.findByIdAndUpdate(
@@ -269,33 +269,33 @@ app.delete("/eventos/:id/inscricao", autenticar, async (req, res) => {
    ).lean();
 
    if (!evento){
-      return res.status(404).json({mensagem: "Evento nao encontrado!"})
+      return res.status(404).json({mensagem: "Evento não encontrado!"})
    }
 
-   res.json({mensagem: "Inscricao cancelada!", evento: formatarEvento(evento, req.usuario)})
+   res.json({mensagem: "Inscrição cancelada!", evento: formatarEvento(evento, req.usuario)})
 
  } catch (error) {
     console.error("Erro ao cancelar inscricao:", error);
-    res.status(500).json({ mensagem: "Erro ao cancelar a inscricao!" });
+    res.status(500).json({ mensagem: "Erro ao cancelar a inscrição!" });
  }});
 
 app.delete("/eventos/:id", autenticar, async (req, res) => {
 
  try {
    if (!mongoose.isValidObjectId(req.params.id)){
-      return res.status(404).json({mensagem: "Evento nao encontrado!"})
+      return res.status(404).json({mensagem: "Evento não encontrado!"})
    }
 
    const evento = await eventos.findById(req.params.id).lean();
    if (!evento){
-      return res.status(404).json({mensagem: "Evento nao encontrado!"})
+      return res.status(404).json({mensagem: "Evento não encontrado!"})
    }
    if (String(evento.criador) !== req.usuario.id){
       return res.status(403).json({mensagem: "Somente quem cadastrou pode excluir o evento!"})
    }
 
    await eventos.findByIdAndDelete(req.params.id);
-   res.json({mensagem: "Evento excluido!"})
+   res.json({mensagem: "Evento excluído!"})
 
  } catch (error) {
     console.error("Erro ao excluir evento:", error);

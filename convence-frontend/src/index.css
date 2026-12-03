@@ -1,25 +1,73 @@
-body {
-  background-color: #fff7ec;
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=REM:wght@400;500;600;700&display=swap');
+
+/* ===== Cores e medidas do Convence ===== */
+:root {
+  --coral: #eb5b4e;
+  --coral-escuro: #c8402f;
+  --coral-claro: #fde6dc;
+  --creme: #fff7ec;
+  --papel: #ffffff;
+  --tinta: #2b1e1a;
+  --suave: #7a675f;
+  --linha: #f0dccb;
+  --verde: #1f6f66;
+  --verde-claro: #e2f1ee;
+  --sombra: rgba(192, 46, 1, 0.28);
+
+  --fonte-titulo: 'Bricolage Grotesque', 'REM', sans-serif;
+  --fonte-texto: 'REM', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --raio: 18px;
+  --largura: 1120px;
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--coral-escuro);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 button {
+  cursor: pointer;
   background: none;
   border: none;
-  cursor: pointer;
-  font-size: 16px;
 }
 
-button:hover {
-  color: rgb(249, 78, 40);
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

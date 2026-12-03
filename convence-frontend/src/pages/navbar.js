@@ -1,35 +1,44 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { estaLogado, sair } from '../auth';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { estaLogado, getUsuarioLogado, sair } from '../auth';
+import { useToast } from '../components/toast';
 
 function Navbar(){
   useLocation(); // Atualiza a navbar quando muda de pagina (ex: depois do login)
   const navigate = useNavigate();
+  const mostrarAviso = useToast();
   const logado = estaLogado();
+  const inicial = (getUsuarioLogado() || '?').charAt(0).toUpperCase();
 
-  const handleSair = (event) => {
-    event.preventDefault();
+  const handleSair = () => {
     sair();
+    mostrarAviso('Você saiu da sua conta.', 'info');
     navigate('/login');
   };
 
   return (
     <header className='navbar'>
-      <div> <img src="/logo.png" alt="Logo Convence" className='logo-nav'/></div>
-      <div className='menu'>
-        <h3>Convence</h3>
-        <nav className='item-menu'>
-          <Link to="/"  className="nav-link"><b>Home</b></Link>
-          <Link to="/eventos"  className="nav-link"><b>Eventos</b></Link>
-          <Link to="/ingresos"  className="nav-link"><b>Ingresos</b></Link>
+      <div className='navbar-conteudo'>
+        <Link to="/" className='marca'>
+          <img src="/logo.png" alt="" />
+          Convence
+        </Link>
+
+        <nav className='menu-links' aria-label="Menu principal">
+          <NavLink to="/" end className="nav-link">Início</NavLink>
+          <NavLink to="/eventos" className="nav-link">Eventos</NavLink>
+          <NavLink to="/ingressos" className="nav-link">Ingressos</NavLink>
+        </nav>
+
+        <div className='navbar-conta'>
           {logado ? (
             <>
-              <Link to="/perfil"  className="nav-link"><b>Perfil</b></Link>
-              <Link to="/login"  className="nav-link" onClick={handleSair}><b>Sair</b></Link>
+              <NavLink to="/perfil" className='avatar-mini' title="Meu perfil" aria-label="Meu perfil">{inicial}</NavLink>
+              <button type="button" className='nav-sair' onClick={handleSair}>Sair</button>
             </>
           ) : (
-            <Link to="/login"  className="nav-link"><b>Login</b></Link>
+            <Link to="/login" className='botao botao-claro botao-pequeno'>Entrar</Link>
           )}
-        </nav>
+        </div>
       </div>
     </header>
   );
